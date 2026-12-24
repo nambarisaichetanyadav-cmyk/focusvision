@@ -1,0 +1,429 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #060910;
+    color: #e8edf5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for dark surfaces */
+  body {
+    background-color: #060910;
+    letter-spacing: 0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #7c8cff;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060910;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+/* Deep midnight ambient atmosphere inspired by luminous glass dashboards */
+.fv-ambient-bg {
+  background-color: #060910;
+  background-image:
+    radial-gradient(ellipse 64% 42% at 50% -8%, rgba(56, 189, 248, 0.13), transparent 68%),
+    radial-gradient(ellipse 52% 38% at 86% 6%, rgba(124, 92, 252, 0.14), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 14% 24%, rgba(91, 108, 250, 0.08), transparent 65%);
+}
+
+/* Refined translucent dark charcoal surface with subtle top rim */
+.fv-glass-panel {
+  background: linear-gradient(180deg, rgba(19, 25, 39, 0.88) 0%, rgba(12, 16, 26, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 50px -30px rgba(0, 0, 0, 0.78);
+}
+
+/* Compositor-only UI & micro-interaction animations */
+@keyframes fv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fv-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fv-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fv-wave {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fv-check-pop {
+  0% {
+    transform: scale(0.76);
+  }
+  55% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fv-check-draw {
+  from {
+    stroke-dashoffset: 18;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes fv-check-ripple {
+  0% {
+    transform: scale(0.78);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes fv-pulse-ring {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+/* Signature AI Orb keyframes */
+@keyframes fv-orb-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes fv-orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fv-orb-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes fv-orb-ripple {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes fv-orb-wave-shift {
+  0%,
+  100% {
+    transform: rotate(-18deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-10deg) scaleY(1.16);
+  }
+}
+
+.fv-orb-idle .fv-orb-sphere {
+  animation: fv-orb-float 4.8s ease-in-out infinite;
+}
+
+.fv-orb-ambient {
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.42) 0%,
+    rgba(124, 92, 252, 0.34) 42%,
+    rgba(236, 72, 153, 0.12) 68%,
+    transparent 78%
+  );
+  filter: blur(18px);
+  transition: opacity 0.35s ease;
+}
+
+.fv-orb-error .fv-orb-ambient {
+  background: radial-gradient(
+    circle,
+    rgba(244, 63, 94, 0.45) 0%,
+    rgba(245, 158, 11, 0.25) 48%,
+    transparent 75%
+  );
+}
+
+.fv-orb-sphere {
+  background: radial-gradient(circle at 50% 45%, #070a14 0%, #05070e 68%, #0d1428 100%);
+  box-shadow:
+    inset 0 0 24px rgba(56, 189, 248, 0.28),
+    inset 0 0 42px rgba(124, 92, 252, 0.24),
+    0 14px 40px -14px rgba(56, 189, 248, 0.35);
+}
+
+.fv-orb-swirl {
+  background: conic-gradient(
+    from 120deg,
+    rgba(56, 189, 248, 0.72),
+    rgba(59, 130, 246, 0.18),
+    rgba(124, 92, 252, 0.78),
+    rgba(236, 72, 153, 0.68),
+    rgba(56, 189, 248, 0.15),
+    rgba(56, 189, 248, 0.72)
+  );
+  filter: blur(10px);
+  opacity: 0.78;
+  animation: fv-orb-spin 11s linear infinite;
+}
+
+.fv-orb-listening .fv-orb-swirl {
+  animation-duration: 5s;
+  opacity: 0.96;
+}
+
+.fv-orb-processing .fv-orb-swirl {
+  animation-duration: 3.4s;
+  opacity: 1;
+}
+
+.fv-orb-error .fv-orb-swirl {
+  background: conic-gradient(
+    from 80deg,
+    rgba(244, 63, 94, 0.75),
+    rgba(245, 158, 11, 0.32),
+    rgba(225, 29, 72, 0.65),
+    rgba(244, 63, 94, 0.18),
+    rgba(244, 63, 94, 0.75)
+  );
+  animation-duration: 14s;
+}
+
+.fv-orb-wave {
+  background: linear-gradient(
+    148deg,
+    transparent 34%,
+    rgba(56, 189, 248, 0.5) 45%,
+    rgba(167, 139, 250, 0.68) 51%,
+    rgba(244, 114, 182, 0.58) 56%,
+    transparent 68%
+  );
+  filter: blur(6px);
+  animation: fv-orb-wave-shift 4.2s ease-in-out infinite;
+}
+
+.fv-orb-error .fv-orb-wave {
+  background: linear-gradient(
+    148deg,
+    transparent 36%,
+    rgba(251, 113, 133, 0.55) 49%,
+    rgba(251, 191, 36, 0.4) 55%,
+    transparent 68%
+  );
+}
+
+.fv-orb-core {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(3, 5, 12, 0.88) 0%,
+    rgba(6, 9, 20, 0.58) 46%,
+    transparent 76%
+  );
+}
+
+.fv-orb-rim {
+  border: 1px solid rgba(186, 230, 253, 0.36);
+  box-shadow:
+    inset 0 1px 6px rgba(186, 230, 253, 0.34),
+    inset 0 -3px 12px rgba(192, 132, 252, 0.28);
+}
+
+.fv-orb-error .fv-orb-rim {
+  border-color: rgba(253, 164, 175, 0.48);
+}
+
+.fv-orb-ring {
+  border-width: 1.5px;
+  border-style: solid;
+  animation: fv-orb-ripple 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.fv-orb-orbit {
+  animation: fv-orb-spin 2.8s linear infinite;
+}
+
+.fv-orb-soundwave {
+  animation: fv-orb-breathe 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Enhanced task completion checkbox & animated strike-through */
+.fv-checkbox-checked {
+  animation: fv-check-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fv-checkmark-draw {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 0;
+  animation: fv-check-draw 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fv-checkbox-ripple {
+  animation: fv-check-ripple 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fv-strike-title {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 56%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition:
+    background-size 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.24s ease,
+    opacity 0.24s ease;
+}
+
+.fv-strike-title-done {
+  background-size: 100% 1.5px;
+  color: rgba(148, 163, 184, 0.72);
+}
+
+.animate-fv-fade-up {
+  animation: fv-fade-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fv-modal-in {
+  animation: fv-modal-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fv-toast-in {
+  animation: fv-toast-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fv-wave {
+  animation: fv-wave 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-fv-check-pop {
+  animation: fv-check-pop 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fv-pulse-ring {
+  animation: fv-pulse-ring 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fv-fade-up,
+  .animate-fv-modal-in,
+  .animate-fv-toast-in,
+  .animate-fv-wave,
+  .animate-fv-check-pop,
+  .animate-fv-pulse-ring,
+  .fv-orb-idle .fv-orb-sphere,
+  .fv-orb-swirl,
+  .fv-orb-wave,
+  .fv-orb-ring,
+  .fv-orb-orbit,
+  .fv-orb-soundwave,
+  .fv-checkbox-checked,
+  .fv-checkmark-draw,
+  .fv-checkbox-ripple {
+    animation: none;
+  }
+  .fv-strike-title {
+    transition: color 0.15s ease;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

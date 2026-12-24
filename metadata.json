@@ -1,0 +1,6 @@
+{
+  "name": "FocusVoice",
+  "description": "Think out loud. Let AI organize your day. Voice-enabled personal productivity assistant powered by Sarvam AI.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
