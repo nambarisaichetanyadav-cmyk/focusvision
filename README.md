@@ -63,4 +63,56 @@ Identify unrealistic workloads, scheduling conflicts and tasks that can be postp
 ## 🔄 How It Works
 
 1. **Capture:** Speak or type everything on your mind.
-2.
+2. **Understand:** Sarvam AI interprets the input.
+3. **Prioritize:** Important tasks are identified and organized.
+4. **Schedule:** Create an actionable daily timeline.
+5. **Execute:** Use Focus Mode to complete tasks.
+6. **Improve:** Track progress through productivity insights.
+
+---
+
+## 🛠️ Technology Stack
+
+The project uses its existing implementation of:
+
+- React — User interface.
+- Tailwind CSS — Styling and responsive design.
+- Sarvam AI — AI-powered task understanding and prioritization.
+- Browser Speech Recognition — Voice capture where supported.
+- JavaScript — Application logic.
+- localStorage — Local preferences and application data.
+- Lucide Icons — Interface iconography.
+
+---
+
+## 🌟 What Makes FocusVoice Different?
+
+FocusVoice is not just another to-do list.
+
+It combines natural voice interaction, AI-powered decision support, intelligent scheduling and focused task execution in one platform.
+
+Its core differentiator is the transition from simply recording tasks to helping users decide what matters and take the first step.
+
+---
+
+## 🎯 Project Vision
+
+To make productivity more natural, accessible and intelligent by allowing people to organize their lives through everyday conversation.
+
+**Less overthinking. More meaningful action.**
+
+---
+
+## 🏆 Built For
+
+**Sarvam Year-End Hackathon**
+
+Project: FocusVoice 2.0
+
+Category: AI Productivity & Voice Intelligence
+
+Tagline: Think Out Loud. Turn Thoughts Into Action.
+
+---
+
+*FocusVoice — Your thoughts, organized. Your day, simplified.*
